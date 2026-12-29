@@ -1,0 +1,35 @@
+# Una entrada por librería. "fecha" es la de la última versión publicada en su registro;
+# en las que no tienen versiones, la última actualización que muestra GitHub o Packagist.
+# origen: nuestra | oficial | comunidad
+revisado: "29 de diciembre de 2026"
+librerias:
+  - { n: bancard-rails, e: Bancard, l: Ruby, o: nuestra, f: "2026-12-23", u: "https://macsimacsi.github.io/bancard-rails/", d: "vPOS con formulario embebido, confirmaciones, tarjetas guardadas y QR para Rails.", a: "Cobro con tarjeta guardada y consulta vistos en el staging de Bancard; el resto, con respuestas simuladas. Se instala desde GitHub." }
+  - { n: pagopar-rails, e: Pagopar, l: Ruby, o: nuestra, f: "2026-12-22", u: "https://macsimacsi.github.io/pagopar-rails/", d: "Pedidos, checkout, notificaciones, reversa y tarjetas guardadas para Rails.", a: "Sin probar contra Pagopar. Se instala desde GitHub." }
+  - { n: bancard-connectors, e: Bancard, l: Varios, o: oficial, f: "2025-04-02", u: "https://github.com/Bancard/bancard-connectors", d: "Colección de conectores que mantiene Bancard." }
+  - { n: bancard-checkout-js, e: Bancard, l: JavaScript, o: oficial, u: "https://github.com/Bancard/bancard-checkout-js", d: "La biblioteca del navegador que muestra los formularios de Bancard." }
+  - { n: Pagopar – WooCommerce Gateway, e: Pagopar, l: PHP, o: oficial, u: "https://wordpress.org/plugins/pagopar-woocommerce-gateway/", d: "Plugin de Pagopar para tiendas WooCommerce, con envíos por AEX.", a: "No pudimos confirmar la fecha de la última versión." }
+  - { n: bancard-sdk, e: Bancard, l: JavaScript, o: comunidad, f: "2026-12-15", u: "https://www.npmjs.com/package/bancard-sdk", d: "Arma y firma las operaciones de vPOS 2.0 en TypeScript y verifica confirmaciones.", a: "No envía los pedidos: eso lo hace tu app." }
+  - { n: bancard-nextjs-integration, e: Bancard, l: JavaScript, o: comunidad, f: "2026-06-20", u: "https://github.com/gastonlopezl/bancard-nextjs-integration", d: "Ejemplo completo de vPOS 2.0 con Next.js App Router.", a: "Es un proyecto de referencia, no un paquete." }
+  - { n: react-bancard-checkout-js, e: Bancard, l: JavaScript, o: comunidad, f: "2021-09-25", u: "https://www.npmjs.com/package/react-bancard-checkout-js", d: "Componente de React para el formulario de Bancard." }
+  - { n: bancard-pos-sdk, e: Bancard, l: JavaScript, o: comunidad, f: "2026-07-24", u: "https://www.npmjs.com/package/bancard-pos-sdk", d: "Cliente TypeScript para la API de los POS Android de CajaPOS.", a: "Es para POS físicos, no para cobros web." }
+  - { n: zrkb/bancard, e: Bancard, l: PHP, o: comunidad, f: "2026-12-27", u: "https://packagist.org/packages/zrkb/bancard", d: "Implementación mínima de vPOS 2.0 para PHP 8.1 o superior." }
+  - { n: krugerdavid/laravel-bancard, e: Bancard, l: PHP, o: comunidad, f: "2026-12-21", u: "https://packagist.org/packages/krugerdavid/laravel-bancard", d: "vPOS 2.0 para Laravel: compra simple, tarjetas y cobros." }
+  - { n: krugerdavid/laravel-bancard-qr, e: Bancard, l: PHP, o: comunidad, f: "2026-12-22", u: "https://packagist.org/packages/krugerdavid/laravel-bancard-qr", d: "API de Bancard QR para Laravel." }
+  - { n: bypersoft/bancard, e: Bancard, l: PHP, o: comunidad, f: "2026-01-06", u: "https://packagist.org/packages/bypersoft/bancard", d: "Paquete de Laravel para cobrar con Bancard." }
+  - { n: hds-solutions/bancard-sdk, e: Bancard, l: PHP, o: comunidad, f: "2025-01-09", u: "https://packagist.org/packages/hds-solutions/bancard-sdk", d: "SDK de PHP para vPOS y VentasQR." }
+  - { n: josebobadillac/laravel-bancard, e: Bancard, l: PHP, o: comunidad, f: "2025-11-19", u: "https://packagist.org/packages/josebobadillac/laravel-bancard", d: "Integración de Bancard para Laravel.", a: "Sin versión estable publicada." }
+  - { n: bancardgateway/laravel-bancard, e: Bancard, l: PHP, o: comunidad, f: "2025-04-29", u: "https://packagist.org/packages/bancardgateway/laravel-bancard", d: "Integración de Bancard para Laravel.", a: "Sin versión estable publicada." }
+  - { n: mancoide/laravel-bancard, e: Bancard, l: PHP, o: comunidad, f: "2024-06-08", u: "https://packagist.org/packages/mancoide/laravel-bancard", d: "Integración de Bancard para Laravel.", a: "Sin versión estable publicada." }
+  - { n: deviam/laravel-bancard, e: Bancard, l: PHP, o: comunidad, f: "2022-07-13", u: "https://packagist.org/packages/deviam/laravel-bancard", d: "Integración de Bancard para Laravel.", a: "Sin versión estable publicada." }
+  - { n: woocommerce-bancard, e: Bancard, l: PHP, o: comunidad, f: "2026-08-25", u: "https://github.com/marioungui/woocommerce-bancard", d: "Plugin de Bancard para WooCommerce." }
+  - { n: bancardconnectorpython, e: Bancard, l: Python, o: comunidad, f: "2018-03-21", u: "https://pypi.org/project/bancardconnectorpython/", d: "Conector de Python para crear y consultar pagos.", a: "Hecho para vPOS 1.0." }
+  - { n: payment_bancard, e: Bancard, l: Python, o: comunidad, u: "https://apps.odoo.com/apps/modules/18.0/payment_bancard", d: "Módulo de Odoo 18 para vPOS 2.0, de Unifica Paraguay." }
+  - { n: bancard (gema), e: Bancard, l: Ruby, o: comunidad, f: "2014-12-09", u: "https://rubygems.org/gems/bancard", d: "Una gema anterior para Rails, de otro autor." }
+  - { n: apex-bancard-pos-plugin, e: Bancard, l: Otros, o: comunidad, f: "2026-07-30", u: "https://github.com/silviosotelo/apex-bancard-pos-plugin", d: "Plugin de Oracle APEX que conecta un POS de Bancard desde el navegador de la caja.", a: "Es para POS físicos, no para cobros web." }
+  - { n: pagopar-sdk (npm), e: Pagopar, l: JavaScript, o: comunidad, f: "2026-05-12", u: "https://www.npmjs.com/package/pagopar-sdk", d: "Cliente de TypeScript para pedidos, avisos y pagos recurrentes." }
+  - { n: "@fabianbarua/pagopar-sdk", e: Pagopar, l: JavaScript, o: comunidad, f: "2026-06-25", u: "https://www.npmjs.com/package/@fabianbarua/pagopar-sdk", d: "Otra publicación de pagopar-sdk, más reciente y con el código en GitHub." }
+  - { n: krugerdavid/laravel-pagopar, e: Pagopar, l: PHP, o: comunidad, f: "2026-07-02", u: "https://packagist.org/packages/krugerdavid/laravel-pagopar", d: "Integración de Pagopar para Laravel." }
+  - { n: bypersoft/pagopar, e: Pagopar, l: PHP, o: comunidad, f: "2025-07-10", u: "https://packagist.org/packages/bypersoft/pagopar", d: "Paquete de Laravel para cobrar con Pagopar." }
+  - { n: ascurrajdev/laravel-pagopar, e: Pagopar, l: PHP, o: comunidad, f: "2021-02-08", u: "https://packagist.org/packages/ascurrajdev/laravel-pagopar", d: "Integración de Pagopar para Laravel." }
+  - { n: pagopar (PyPI), e: Pagopar, l: Python, o: comunidad, f: "2026-09-27", u: "https://pypi.org/project/pagopar/", d: "Cliente asíncrono de la API de Pagopar." }
+  - { n: pagopar-sdk (PyPI), e: Pagopar, l: Python, o: comunidad, f: "2026-03-12", u: "https://pypi.org/project/pagopar-sdk/", d: "SDK con tipos para pagos comunes y recurrentes." }

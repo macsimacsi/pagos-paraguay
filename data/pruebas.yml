@@ -1,0 +1,46 @@
+casos:
+  - id: aprobado
+    t: "Pago aprobado"
+    r: "El pedido queda pagado una sola vez, con el monto y el número de operación guardados."
+    b: "Mandá a tu servidor local una confirmación firmada con tu clave de prueba, con response «S» y response_code «00»."
+    p: "Mandá un aviso con token válido y simulá que la consulta del pedido devuelve pagado: true. El simulador del panel manda pagado: false, así que con él no lo vas a ver pagado."
+  - id: rechazo
+    t: "Rechazo y segundo intento"
+    r: "El primer intento queda rechazado, el pedido sigue abierto y el segundo se puede pagar."
+    b: "Probá dos rechazos: response «N», y response «S» con un response_code distinto de «00», como «51» por fondos insuficientes. El reintento necesita otro shop_process_id."
+    p: "La consulta devuelve pagado: false. Un intento nuevo necesita otro id_pedido_comercio."
+  - id: repetido
+    t: "El mismo aviso dos veces"
+    r: "La segunda vez no cambia nada: ni otro correo, ni otra factura, ni otro descuento de stock."
+    b: "Repetí la confirmación. También puede coincidir con tu consulta programada."
+    p: "Repetí el aviso. En la práctica pasa cada vez que tu servidor no contesta 200 y Pagopar reintenta."
+  - id: perdido
+    t: "El aviso que nunca llega"
+    r: "Tu job encuentra el pago pendiente, consulta y lo cierra sin que nadie intervenga."
+    b: "Pagá en staging con la URL de confirmación caída. El job consulta los pendientes de más de 10 minutos."
+    p: "Pagá con la URL de respuesta caída y corré tu job de consulta antes del reintento."
+  - id: falso
+    t: "Un aviso falso"
+    r: "El pedido sigue pendiente. Nadie puede marcarlo como pagado desde afuera."
+    b: "Mandá una confirmación con el token cambiado. Tiene que responder 401."
+    p: "Mandá un aviso con token inválido y otro con token válido, pero con pagado: true escrito a mano. En los dos casos decide la consulta."
+  - id: monto
+    t: "Un monto que no coincide"
+    r: "El pago queda en revisión y alguien se entera. No se entrega el pedido."
+    b: "Firmá una confirmación aprobada por 1.000 guaraníes para un pedido de 150.000."
+    p: "Simulá una consulta pagada con un monto distinto del que guardaste."
+  - id: vuelta
+    t: "Volver sin haber pagado"
+    r: "La página muestra «Estamos confirmando tu pago» y el pedido sigue pendiente."
+    b: "Abrí a mano tu URL de retorno con ?status=payment_success."
+    p: "Volvé a abrir la página de resultado con el hash del pedido, sin haber pagado."
+  - id: timeout
+    t: "Se corta la conexión al cobrar"
+    r: "Tu app consulta antes de repetir el cobro. El cliente paga una sola vez."
+    b: "Simulá un timeout al cobrar con una tarjeta guardada y consultá la confirmación."
+    p: "Simulá un timeout al cobrar con una tarjeta guardada y consultá el pedido."
+  - id: reversa
+    t: "Devolver la plata"
+    r: "El pago queda reversado en tu base, y soporte sabe qué hacer si ya no se puede reversar por API."
+    b: "Reversá un pago aprobado en staging. Contemplá TransactionAlreadyConfirmed: ahí la devolución se pide a su área comercial."
+    p: "Pagopar sugiere pagar un pedido real de 1.000 guaraníes y reversarlo el mismo día."

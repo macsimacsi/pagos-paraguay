@@ -1,0 +1,28 @@
+titulo: "Cobrar online en Paraguay no tiene por qué tardar tanto"
+bajada: "Un lugar para quienes conectan Bancard y Pagopar: las librerías que existen, tips y pruebas para saber si tu integración aguanta."
+intro: "Las empresas de pago mueven millones de dólares. Parte de esa plata entra por integraciones que hacen profesionales técnicos, y a ese trabajo le prestan muy poca atención."
+intro2: "El resultado lo conocemos: documentación que hay que pedir, pruebas que dependen de un trámite y errores que cada equipo descubre solo. No es que integrar sea difícil. Es que no se ocuparon de hacerlo fácil. Empezamos nosotros."
+pedidos_titulo: "Lo que les pedimos a las empresas de pago"
+pedidos:
+  - { t: "Documentación pública", p: "Completa, al día y sin tener que ser cliente para leerla." }
+  - { t: "Pruebas desde el primer día", p: "Un entorno que se abra con un registro, funcione en localhost y no dependa de un trámite." }
+  - { t: "Avisos confiables", p: "Firmados, con el estado y el monto incluidos en la firma, y con reintentos si algo falla." }
+  - { t: "Librerías mantenidas", p: "En los lenguajes que usamos, con versiones y cambios anunciados." }
+  - { t: "Alguien técnico del otro lado", p: "Un canal donde una pregunta de integración la conteste quien conoce la API." }
+principios:
+  - t: "Lo que aprendemos se publica"
+    p: "Si un problema nos costó una tarde, dejamos escrita la solución. Un tip de dos líneas también es un aporte."
+  - t: "Ningún pago se da por bueno sin comprobarlo"
+    p: "Que el cliente vuelva a la tienda no prueba nada. El pedido se cierra con una confirmación válida o una consulta, y con el monto comparado."
+  - t: "Decimos qué está probado y qué no"
+    p: "Una librería sin probar contra el servidor real se publica con ese aviso. Preferimos un «no sabemos» a una suposición que le cueste plata a alguien."
+  - t: "Todos los lenguajes entran"
+    p: "Empezamos por Ruby porque es lo que usamos. La lista incluye lo que hizo la comunidad en PHP, JavaScript y Python, aunque compita con lo nuestro."
+  - t: "En español y para copiar"
+    p: "La documentación se escribe en nuestro idioma, con ejemplos completos que podés pegar y adaptar."
+  - t: "Para personas y para agentes"
+    p: "El mismo contenido está en Markdown y en llms.txt, para que tu agente de código siga las mismas reglas que vos."
+  - t: "Las claves y la plata las maneja una persona"
+    p: "Ningún ejemplo pide credenciales reales. Pasar a producción o reversar un pago es una decisión tuya, no de un script."
+  - t: "Somos independientes"
+    p: "No hablamos en nombre de Bancard ni de Pagopar, y nadie paga por aparecer acá."

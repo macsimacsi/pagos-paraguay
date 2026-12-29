@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es-PY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pagos Paraguay</title>
+<meta name="claude:search" content="Web para desarrolladores que integran pagos online en Paraguay. Reúne un manifiesto, un catálogo filtrable de librerías para Bancard y Pagopar, tips de implementación y una lista de pruebas para marcar. Fondo amarillo lapacho con encajes de ñandutí.">
+<meta name="description" content="<%= h manifiesto["bajada"] %>">
+<meta property="og:title" content="<%= h manifiesto["titulo"] %>">
+<meta property="og:description" content="<%= h manifiesto["bajada"] %>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Rethink+Sans:wght@400;500;700;800&display=swap">
+<%- if INLINE -%>
+<style><%= source("style.css") %></style>
+<%- else -%>
+<link rel="canonical" href="<%= URL %>/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+<%- end -%>
+</head>
+<body>
+<a class="skip" href="#manifiesto">Ir al contenido</a>
+<header class="top">
+  <a class="brand" href="#inicio">Pagos Paraguay</a>
+  <nav aria-label="Principal"><a href="#manifiesto">Manifiesto</a> <a href="#librerias">Librerías</a> <a href="#tips">Tips</a> <a href="#pruebas">Pruebas</a> <a href="#sumate">Sumate</a></nav>
+</header>
+<main>
+  <section class="hero" id="inicio">
+    <div class="hero-text">
+      <h1><%= h manifiesto["titulo"] %></h1>
+      <p><%= h manifiesto["bajada"] %></p>
+      <div class="actions"><a class="button" href="#librerias">Buscar una librería</a> <a class="button quiet" href="#pruebas">Probar mi integración</a></div>
+    </div>
+    <div class="laces" aria-hidden="true"><%= encaje("b") %><%= encaje("p") %></div>
+  </section>
+
+  <section class="band manifesto" id="manifiesto">
+    <div class="opening"><h2>Manifiesto</h2><p><%= h manifiesto["intro"] %></p><p><%= h manifiesto["intro2"] %></p></div>
+    <ul>
+      <%- manifiesto["principios"].each do |x| -%>
+      <li><h3><%= h x["t"] %></h3><p><%= h x["p"] %></p></li>
+      <%- end -%>
+    </ul>
+  </section>
+
+  <section class="band asks" id="pedidos">
+    <h2><%= h manifiesto["pedidos_titulo"] %></h2>
+    <ul><%- manifiesto["pedidos"].each do |x| -%><li><h3><%= h x["t"] %></h3><p><%= h x["p"] %></p></li><%- end -%></ul>
+  </section>
+
+  <section class="band" id="librerias">
+    <div class="head"><h2>Todas las librerías que encontramos</h2>
+    <p>Buscamos en npm, PyPI, Packagist, RubyGems y el tema «bancard» de GitHub el <%= catalogo["revisado"] %>. Listar no es recomendar: no probamos las de la comunidad. De las nuestras, bancard-rails ya hizo cobros con tarjeta guardada y consultas en el staging de Bancard; pagopar-rails se probó solo con respuestas simuladas.</p></div>
+    <form class="filters" id="filtros">
+      <fieldset><legend>Empresa</legend>
+        <%- ["Todas", *EMPRESAS.keys].each_with_index do |x, i| -%>
+        <label><input type="radio" name="e" id="e-<%= slug(x) %>" value="<%= x unless i.zero? %>"<%= " checked" if i.zero? %>><span><%= x %></span></label>
+        <%- end -%>
+      </fieldset>
+      <fieldset><legend>Lenguaje</legend>
+        <%- ["Todos", "JavaScript", "PHP", "Python", "Ruby"].each_with_index do |x, i| -%>
+        <label><input type="radio" name="l" id="l-<%= slug(x) %>" value="<%= x unless i.zero? %>"<%= " checked" if i.zero? %>><span><%= x %></span></label>
+        <%- end -%>
+      </fieldset>
+    </form>
+    <p class="count" id="cuenta" role="status"><%= librerias.size %> resultados</p>
+    <ul class="libs" id="lista">
+      <%- librerias.each do |x| -%>
+      <li data-e="<%= x["e"] %>" data-l="<%= x["l"] %>" class="<%= EMPRESAS[x["e"]] %>">
+        <div><a href="<%= h x["u"] %>"><%= h x["n"] %></a><p><%= h x["d"] %><% if x["a"] %> <strong><%= h x["a"] %></strong><% end %></p></div>
+        <span class="who"><%= x["e"] %></span><span><%= x["l"] %></span>
+        <span class="origin <%= x["o"] %>"><%= { "nuestra" => "Nuestra", "oficial" => "De la empresa", "comunidad" => "Comunidad" }[x["o"]] %></span>
+        <span class="date"><%= x["f"] ? fecha(x["f"]) : "Sin fecha" %></span>
+      </li>
+      <%- end -%>
+    </ul>
+    <p class="gap" id="hueco" hidden></p>
+    <p class="note">La fecha es la de la última versión publicada. Si no hay versiones, es la última actualización del código que vimos. Puede faltar alguna.</p>
+    <aside class="soon"><h3>En camino: un MCP para tu agente de código</h3><p>Va a buscar en la documentación de cada empresa, generar la configuración y revisar tu integración, sin pedir credenciales. Está en construcción y el código que genere va a ser para Rails.</p></aside>
+  </section>
+
+  <section class="tips-field" id="tips">
+    <div class="band">
+      <h2>No avisan igual</h2>
+      <p class="sub">La diferencia que más errores causa es qué podés creerle a un aviso de pago.</p>
+      <div class="compare">
+        <%- EMPRESAS.each do |name, key| -%>
+        <article class="<%= key %>"><h3><%= name %></h3><dl>
+          <%- tips["comparacion"].each do |x| -%>
+          <dt><%= h x["q"] %></dt><dd><%= h x[key] %></dd>
+          <%- end -%>
+        </dl></article>
+        <%- end -%>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <h2>Tips que ahorran una tarde</h2>
+    <%- tips["tips"].group_by { |x| x["g"] }.each do |group, items| -%>
+    <div class="tipgroup <%= EMPRESAS[group] %>"><h3><%= h group %></h3>
+      <div><%- items.each do |x| -%><article><h4><%= h x["t"] %></h4><p><%= h x["p"] %></p></article><%- end -%></div>
+    </div>
+    <%- end -%>
+    <p>Los tips completos, con código para Rails: <a href="https://macsimacsi.github.io/bancard-rails/docs/tips.html">Bancard</a> y <a href="https://macsimacsi.github.io/pagopar-rails/docs/tips.html">Pagopar</a>.</p>
+  </section>
+
+  <section class="band tests" id="pruebas">
+    <div class="head"><h2>¿Tu integración aguanta?</h2>
+    <p><%= casos.size %> casos para recorrer antes de cobrar de verdad, en cualquier lenguaje. Elegí la empresa y marcá los que ya probaste. Lo que marcás queda solo en este navegador.</p></div>
+    <div class="testbar">
+      <fieldset><legend>Empresa</legend>
+        <%- EMPRESAS.each do |name, key| -%>
+        <label><input type="radio" name="pe" id="pe-<%= key %>" value="<%= key %>"<%= " checked" if key == "b" %>><span><%= name %></span></label>
+        <%- end -%>
+      </fieldset>
+      <p id="avance" role="status">0 de <%= casos.size %> probados</p>
+      <button type="button" id="copiar">Copiar la lista en Markdown</button>
+    </div>
+    <div class="meter" aria-hidden="true"><i id="barra"></i></div>
+    <ul class="cases" id="casos">
+      <%- casos.each do |x| -%>
+      <li><label><input type="checkbox" id="caso-<%= x["id"] %>" data-id="<%= x["id"] %>"><span><%= h x["t"] %></span></label>
+        <div><h4>Cómo provocarlo</h4><%- EMPRESAS.each_value do |key| -%><p data-p="<%= key %>"<%= " hidden" unless key == "b" %>><%= h x[key] %></p><%- end -%></div>
+        <div><h4>Resultado correcto</h4><p><%= h x["r"] %></p></div></li>
+      <%- end -%>
+    </ul>
+    <p>Hacé estas pruebas con respuestas simuladas o en el entorno de pruebas, nunca con tarjetas de clientes. Hay tests listos para Rails en <a href="https://macsimacsi.github.io/bancard-rails/docs/pruebas.html">Bancard</a> y <a href="https://macsimacsi.github.io/pagopar-rails/docs/pruebas.html">Pagopar</a>.</p>
+  </section>
+
+  <section class="join" id="sumate">
+    <div class="band">
+      <h2>Este espacio se completa entre todos</h2>
+      <div class="ways">
+        <article><h3>Contá una prueba real</h3><p>Es lo que más falta. Si probaste una de nuestras gemas contra el servidor de la empresa, contanos qué pasó, sin claves ni datos de clientes.</p><p><a href="https://github.com/macsimacsi/bancard-rails/issues/new/choose">Bancard</a> <a href="https://github.com/macsimacsi/pagopar-rails/issues/new/choose">Pagopar</a></p></article>
+        <article><h3>Sumá una librería</h3><p>Hace falta, por ejemplo, una de Bancard al día para Python. Si hiciste una, o falta la tuya en la lista, este es su lugar.</p><p><a href="https://github.com/macsimacsi/pagos-paraguay/issues/new">Sumar una librería</a></p></article>
+        <article><h3>Mandá un tip</h3><p>Alcanza con contar qué falló, por qué y cómo lo resolviste. Si sale de una documentación, sumá el enlace.</p><p><a href="https://github.com/macsimacsi/pagos-paraguay/issues/new">Mandar un tip</a></p></article>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="band foot">
+  <p>Proyecto independiente y de código abierto. No es un sitio oficial de Bancard ni de Pagopar, ni tiene su respaldo. Las marcas son de sus titulares.</p>
+  <p><a href="https://github.com/macsimacsi/pagos-paraguay">Código en GitHub</a><% unless INLINE %> <a href="llms.txt">llms.txt</a><% end %></p>
+</footer>
+<%- if INLINE -%>
+<script><%= source("site.js") %></script>
+<%- else -%>
+<script src="site.js"></script>
+<%- end -%>
+</body>
+</html>

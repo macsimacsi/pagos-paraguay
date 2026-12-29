@@ -1,0 +1,85 @@
+:root {
+  color-scheme: light dark;
+  --sun: #ffc61a; --sun-deep: #f2a900; --night: #2a1a12;
+  --bg: light-dark(#fff, #17100c); --ink: light-dark(#24160f, #f6ece4); --soft: light-dark(#5e4b40, #c6b3a6);
+  --line: light-dark(#e6dad0, #42332a); --panel: light-dark(#fff3cf, #2a1d14);
+  --b: light-dark(#b0125c, #ff8fc0); --p: light-dark(#05606e, #7fd6e2);
+}
+:root[data-theme="light"] { color-scheme: light }
+:root[data-theme="dark"] { color-scheme: dark }
+* { box-sizing: border-box; min-width: 0 }
+html { scroll-padding-top: 20px }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 "Rethink Sans", system-ui, sans-serif; overflow-x: clip }
+h1, h2, h3, h4, p, ul, dl, dd, fieldset { margin: 0; padding: 0; border: 0 }
+ul { list-style: none }
+h1, h2, h3, h4 { line-height: 1.12; letter-spacing: -.015em; text-wrap: balance }
+h1 { font-size: clamp(36px, 5vw, 60px); font-weight: 800; line-height: 1.02 }
+h2 { font-size: clamp(29px, 3.6vw, 44px); font-weight: 800 }
+h3 { font-size: 21px; font-weight: 800 } h4 { font-size: 17px; font-weight: 700 }
+a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1.5px }
+:focus-visible { outline: 3px solid var(--b); outline-offset: 3px }
+.skip { position: absolute; left: -999px } .skip:focus { left: 16px; top: 8px; background: #fff; color: #000; padding: 8px 12px; z-index: 5 }
+.band, .top, .hero { padding-inline: max(5vw, 18px, (100vw - 1240px) / 2) }
+.band { padding-block: clamp(52px, 7vw, 96px) }
+
+.top { background: var(--sun); color: var(--night); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 28px; padding-block: 10px }
+.top a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: 500 } .top a:hover { text-decoration: underline }
+.top .brand { font-weight: 800; font-size: 21px } .top nav { display: flex; flex-wrap: wrap; gap: 0 20px }
+
+.hero { background: var(--sun); color: var(--night); position: relative; overflow: clip; display: grid; align-items: center; min-height: min(660px, 84vh) }
+.hero-text { position: relative; z-index: 1; width: min(560px, 47%); padding-block: 40px 72px }
+.hero p { font-size: 20px; margin: 20px 0 28px; max-width: 32em }
+.actions { display: flex; flex-wrap: wrap; gap: 12px }
+.button { background: var(--night); color: #fff; font-weight: 700; padding: 13px 20px; border-radius: 6px; text-decoration: none } .button.quiet { background: #fff; color: var(--night) }
+.button:hover { text-decoration: underline }
+.laces { position: absolute; right: max(-60px, -4vw); top: 50%; width: min(800px, 58vw); aspect-ratio: 1; translate: 0 -50% }
+.lace { position: absolute; border-radius: 50% }
+.lace.b { width: 68%; right: -6%; top: -8%; color: #b0125c } .lace.p { width: 56%; left: 6%; bottom: -4%; color: #05606e }
+
+.manifesto { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 40px 72px; align-items: start }
+.opening { position: sticky; top: 32px } .opening p { font-size: 21px; line-height: 1.45; margin-top: 18px }
+.manifesto li { padding: 24px 0; border-top: 2px solid var(--ink) } .manifesto li h3 { font-size: clamp(23px, 2.5vw, 31px) } .manifesto li p { margin-top: 8px; color: var(--soft); max-width: 60ch }
+
+.asks { background: var(--night); color: #fff } .asks h2 { color: var(--sun) }
+.asks ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 32px 48px; margin-top: 36px } .asks p { margin-top: 8px; color: #e6d8cc }
+.head { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px 56px; align-items: end; margin-bottom: 32px } .head p { color: var(--soft) }
+.filters { display: flex; flex-wrap: wrap; gap: 18px 44px } fieldset { display: flex; flex-wrap: wrap; gap: 8px } legend { font-weight: 700; margin-bottom: 8px; padding: 0 }
+fieldset label { position: relative } fieldset input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer }
+fieldset span { display: grid; place-items: center; min-height: 44px; padding: 0 16px; border-radius: 22px; background: var(--panel); font-weight: 500 }
+fieldset input:checked + span { background: var(--sun); color: var(--night); font-weight: 700 } fieldset input:focus-visible + span { outline: 3px solid var(--b); outline-offset: 2px }
+.count { margin: 24px 0 8px; font-weight: 700 }
+.libs li { display: grid; grid-template-columns: minmax(0, 1fr) 84px 96px 124px 90px; gap: 4px 18px; padding: 15px 0; border-top: 1px solid var(--line); align-items: baseline; font-size: 16px }
+.libs li[hidden] { display: none } .libs a { font: 500 16px "JetBrains Mono", ui-monospace, monospace; overflow-wrap: anywhere } .libs p { color: var(--soft); margin-top: 3px } .libs p strong { color: var(--ink); font-weight: 500 }
+.b { --c: var(--b) } .p { --c: var(--p) }
+.who { color: var(--c); font-weight: 700 } .origin.nuestra, .origin.oficial { font-weight: 700 } .date { text-align: right; white-space: nowrap }
+.gap { background: var(--panel); padding: 20px 24px; border-radius: 8px; margin-top: 8px } .note { color: var(--soft); font-size: 15px; border-top: 1px solid var(--line); padding-top: 14px }
+.soon { background: var(--panel); border-radius: 8px; padding: 28px; margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 10px 48px }
+
+.tips-field { background: var(--sun); color: var(--night) } .sub { font-size: 20px; margin: 14px 0 34px }
+.compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: 10px; overflow: hidden }
+.compare article { color: #fff; padding: 28px } .compare .b { background: #b0125c } .compare .p { background: #05606e }
+.compare h3 { font-size: 28px } .compare dt { font-weight: 700; margin-top: 22px }
+@media (min-width: 901px) { .compare { grid-template-rows: repeat(9, auto) } .compare article { display: grid; grid-row: span 9; grid-template-rows: subgrid; row-gap: 0 } .compare dl { display: grid; grid-row: span 8; grid-template-rows: subgrid; row-gap: 0 } }
+.tipgroup { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 20px 40px; margin-top: 36px; padding-top: 24px; border-top: 2px solid var(--c, var(--ink)) } .tipgroup h3 { color: var(--c, var(--ink)) }
+.tipgroup > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 28px 36px } .tipgroup p { color: var(--soft); margin-top: 6px; font-size: 16px } .tipgroup + p { margin-top: 36px }
+
+.tests { background: var(--panel) }
+.testbar { display: flex; flex-wrap: wrap; align-items: end; gap: 16px 28px } .testbar p { font-weight: 800; font-size: 24px; margin-left: auto; line-height: 44px }
+.tests fieldset span { background: var(--bg) } .tests fieldset input:checked + span { background: var(--ink); color: var(--bg) }
+button { font: 700 16px "Rethink Sans", system-ui, sans-serif; min-height: 44px; padding: 0 18px; border: 0; border-radius: 6px; background: var(--ink); color: var(--bg); cursor: pointer }
+.meter { height: 10px; background: var(--bg); border-radius: 5px; margin: 18px 0 8px; overflow: hidden } .meter i { display: block; height: 100%; width: 0; background: var(--b); transition: width .25s }
+.cases li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) minmax(0, 5fr); gap: 10px 36px; padding: 22px 0; border-bottom: 1px solid var(--line) }
+.cases label { display: flex; gap: 14px; font-weight: 800; font-size: 20px; line-height: 1.2; cursor: pointer; align-items: flex-start; min-height: 44px }
+.cases input { appearance: none; flex: none; width: 28px; height: 28px; margin: -2px 0 0; border: 2px solid var(--ink); border-radius: 6px; background: var(--bg); cursor: pointer; display: grid; place-items: center }
+.cases input:checked { background: var(--b); border-color: var(--b) } .cases input:checked::after { content: ""; width: 8px; height: 14px; border: solid var(--bg); border-width: 0 3px 3px 0; rotate: 45deg; margin-top: -3px }
+.cases h4 { font-size: 15px; color: var(--soft); margin-bottom: 4px } .cases p { font-size: 16px; overflow-wrap: anywhere } .cases + p { margin-top: 28px; max-width: 80ch }
+
+.join { background: #b0125c; color: #fff } .join :focus-visible { outline-color: #fff } .ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 32px 48px; margin-top: 32px } .ways p { margin-top: 8px } .ways a { font-weight: 700; margin-right: 16px; display: inline-block; padding: 8px 0 }
+.foot { background: var(--night); color: #fff; padding-block: 32px; font-size: 15.5px } .foot p + p { margin-top: 10px } .foot a { margin-right: 16px }
+[hidden] { display: none !important }
+
+@media (max-width: 900px) { .compare { grid-template-columns: minmax(0, 1fr) } .manifesto { grid-template-columns: minmax(0, 1fr) } .opening { position: static } .cases li { grid-template-columns: repeat(2, minmax(0, 1fr)) } .cases li > label { grid-column: 1 / -1; min-height: 0 } .tipgroup { grid-template-columns: minmax(0, 1fr) }
+  .libs li { grid-template-columns: repeat(4, auto) minmax(0, 1fr); gap: 6px 16px } .libs li > div { grid-column: 1 / -1 } .date { text-align: left } }
+@media (max-width: 640px) { .hero { display: flow-root; min-height: 0 } .hero-text { width: auto; padding-block: 20px 0 } .laces { position: relative; right: auto; top: auto; translate: none; width: 108vw; margin: 34px 0 -26vw -5vw } .top nav { gap: 0 15px; font-size: 16px }
+  .cases li { grid-template-columns: minmax(0, 1fr) } .testbar p { margin-left: 0; width: 100% } .libs li { font-size: 15px; gap: 6px 12px } .soon { padding: 22px } }
+@media (prefers-reduced-motion: reduce) { .meter i { transition: none } }

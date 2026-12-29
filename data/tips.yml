@@ -1,0 +1,21 @@
+comparacion:
+  - { q: "¿El aviso prueba el pago?", b: "Sí, si el token es válido. La firma cubre el identificador, el monto y la moneda.", p: "No. La firma cubre el hash del pedido, pero no si está pagado ni el monto. Consultá." }
+  - { q: "¿Y si no llega?", b: "Consultá los pagos pendientes a los 10 minutos.", p: "Pagopar reintenta cada 10 minutos hasta recibir un 200." }
+  - { q: "¿Dónde se prueba?", b: "En el servidor de staging, con las claves que da el portal de comercios.", p: "En el mismo servidor. El modo desarrollo y el simulador están en el panel." }
+  - { q: "¿Dónde está la documentación?", b: "En el portal de comercios.", p: "En su sitio de soporte, abierta a cualquiera." }
+tips:
+  - { g: "En cualquier integración", t: "Un identificador por intento", p: "No uses el número de pedido. Si el pago se rechaza, el cliente necesita reintentar con otro identificador. Creá una tabla de pagos y usá su id." }
+  - { g: "En cualquier integración", t: "Compará el monto con el tuyo", p: "Guardá lo que esperás cobrar al iniciar y comparalo al confirmar. Si no coincide, el pago va a revisión." }
+  - { g: "En cualquier integración", t: "Un timeout no es un rechazo", p: "Si un cobro con tarjeta guardada no respondió, no sabés qué pasó. Consultá antes de repetirlo o podés cobrar dos veces." }
+  - { g: "En cualquier integración", t: "Procesá cada aviso una sola vez", p: "El aviso y tu consulta programada pueden llegar juntos. Bloqueá el registro y salí si el pago ya está cerrado." }
+  - { g: "En cualquier integración", t: "Guaraníes enteros", p: "El guaraní no tiene decimales. Guardá enteros y redondeá vos los descuentos antes de cobrar." }
+  - { g: "En cualquier integración", t: "Elegí el entorno a mano", p: "Un servidor de pruebas corriendo en modo producción puede cobrar de verdad. Definí el entorno de pagos en una variable aparte." }
+  - { g: Bancard, t: "El formulario en blanco", p: "Casi siempre es la Content Security Policy. Habilitá el servidor de Bancard en frame-src; en staging el puerto 8888 forma parte del origen." }
+  - { g: Bancard, t: "Un POST vacío cada 5 minutos", p: "Bancard lo manda para monitorear tu URL de confirmación. No es un ataque ni un pago perdido." }
+  - { g: Bancard, t: "La descripción tiene 20 caracteres", p: "Poné lo importante primero: «Pedido 1234» y no «Compra en Mi Tienda: pedido 1234»." }
+  - { g: Bancard, t: "«S» no significa aprobado", p: "Significa que se procesó. Está aprobado solo con response «S» y response_code «00». En staging vimos un rechazo por fondos insuficientes con «S» y «51»." }
+  - { g: Bancard, t: "Esperá 5 minutos para repetir", p: "DuplicatePaymentError avisa que no podés repetir el mismo pago antes de 5 minutos. No es un rechazo de la tarjeta." }
+  - { g: Bancard, t: "Una tarjeta, un solo registro", p: "Cada tarjeta se puede catastrar una vez por comercio, entre todos los usuarios. Si ya está, Bancard responde «La tarjeta ya ha sido catastrada en este comercio»." }
+  - { g: Pagopar, t: "La fecha va en hora de Paraguay", p: "Se manda sin zona horaria. Paraguay usa UTC-3 todo el año desde octubre de 2024: si tu servidor tiene datos viejos, calcula mal." }
+  - { g: Pagopar, t: "Pueden pagarte días después", p: "Con efectivo o transferencia, el cliente vuelve sin haber pagado. No canceles el pedido antes de la fecha máxima de pago." }
+  - { g: Pagopar, t: "Las claves cambian en producción", p: "Copialas de nuevo del panel al pasar. Si ves «Token no coincide», empezá por ahí." }
