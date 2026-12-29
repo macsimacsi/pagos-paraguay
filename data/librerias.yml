@@ -3,7 +3,7 @@
 # origen: nuestra | oficial | comunidad
 revisado: "29 de diciembre de 2026"
 librerias:
-  - { n: bancard-rails, e: Bancard, l: Ruby, o: nuestra, f: "2026-12-23", u: "https://macsimacsi.github.io/bancard-rails/", d: "vPOS con formulario embebido, confirmaciones, tarjetas guardadas y QR para Rails.", a: "Cobro con tarjeta guardada y consulta vistos en el staging de Bancard; el resto, con respuestas simuladas. Se instala desde GitHub." }
+  - { n: bancard-rails, e: Bancard, l: Ruby, o: nuestra, f: "2026-12-29", u: "https://macsimacsi.github.io/bancard-rails/", d: "vPOS con formulario embebido, confirmaciones, tarjetas guardadas y QR para Rails. Está en RubyGems.", a: "Cobro con tarjeta guardada y consulta vistos en el staging de Bancard; el resto, con respuestas simuladas." }
   - { n: pagopar-rails, e: Pagopar, l: Ruby, o: nuestra, f: "2026-12-22", u: "https://macsimacsi.github.io/pagopar-rails/", d: "Pedidos, checkout, notificaciones, reversa y tarjetas guardadas para Rails.", a: "Sin probar contra Pagopar. Se instala desde GitHub." }
   - { n: bancard-connectors, e: Bancard, l: Varios, o: oficial, f: "2025-04-02", u: "https://github.com/Bancard/bancard-connectors", d: "Colección de conectores que mantiene Bancard." }
   - { n: bancard-checkout-js, e: Bancard, l: JavaScript, o: oficial, u: "https://github.com/Bancard/bancard-checkout-js", d: "La biblioteca del navegador que muestra los formularios de Bancard." }
