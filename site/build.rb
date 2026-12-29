@@ -39,6 +39,7 @@ llms << "\n## Manifiesto\n\n#{manifiesto['intro']} #{manifiesto['intro2']}\n\n" 
 llms << "\n## #{manifiesto['pedidos_titulo']}\n\n" << manifiesto["pedidos"].map { |x| "- **#{x['t']}.** #{x['p']}\n" }.join
 llms << "\n## Librerías\n\nRevisado el #{catalogo['revisado']}. No probamos las de la comunidad. De las nuestras, bancard-rails ya hizo cobros con tarjeta guardada y consultas en el staging de Bancard; pagopar-rails se probó solo con respuestas simuladas.\n\n"
 llms << librerias.map { |x| "- [#{x['n']}](#{x['u']}) (#{x['e']}, #{x['l']}, #{x['o']}#{", #{x['f']}" if x['f']}): #{[x['d'], x['a']].compact.join(' ')}\n" }.join
+llms << "\nPara agentes: [pagos-paraguay-mcp](https://github.com/macsimacsi/pagos-paraguay-mcp), un MCP local que busca documentación, genera configuración para Rails y revisa la integración.\n"
 llms << "\n## Diferencias entre empresas\n"
 tips["comparacion"].each { |x| llms << "\n### #{x['q']}\n\n- Bancard: #{x['b']}\n- Pagopar: #{x['p']}\n" }
 llms << "\n## Tips\n\n" << tips["tips"].map { |x| "- **#{x['t']}** (#{x['g']}): #{x['p']}\n" }.join
